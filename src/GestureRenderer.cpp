@@ -3,8 +3,9 @@
 #include <hyprland/src/render/OpenGL.hpp>
 #include <hyprland/src/render/Renderer.hpp>
 #include <cmath>
+#include <hyprutils/math/Vector2D.hpp>
 
-void GestureRenderer::render(const PHLMONITOR& monitor, const std::vector<Point>& path) {
+void GestureRenderer::render(const PHLMONITOR& monitor, const std::vector<Vector2D>& path) {
     if (path.size() < 2)
         return;
 
@@ -14,7 +15,7 @@ void GestureRenderer::render(const PHLMONITOR& monitor, const std::vector<Point>
     renderTestText(monitor);
 }
 
-void GestureRenderer::renderPath(const PHLMONITOR& monitor, const std::vector<Point>& path) {
+void GestureRenderer::renderPath(const PHLMONITOR& monitor, const std::vector<Vector2D>& path) {
     const Vector2D monitorPos = monitor->m_position;
     const double scale = monitor->m_scale;
     CRegion damage{0, 0, INT16_MAX, INT16_MAX};
@@ -44,7 +45,7 @@ void GestureRenderer::renderPath(const PHLMONITOR& monitor, const std::vector<Po
     }
 }
 
-void GestureRenderer::renderStartPoint(const PHLMONITOR& monitor, const Point& point) {
+void GestureRenderer::renderStartPoint(const PHLMONITOR& monitor, const Vector2D& point) {
     const Vector2D monitorPos = monitor->m_position;
     const double scale = monitor->m_scale;
     CRegion damage{0, 0, INT16_MAX, INT16_MAX};
@@ -58,7 +59,7 @@ void GestureRenderer::renderStartPoint(const PHLMONITOR& monitor, const Point& p
     g_pHyprOpenGL->renderRect(startBox, CHyprColor{0.2f, 1.0f, 0.2f, 0.9f}, {.damage = &damage, .round = 8});
 }
 
-void GestureRenderer::renderEndPoint(const PHLMONITOR& monitor, const Point& point) {
+void GestureRenderer::renderEndPoint(const PHLMONITOR& monitor, const Vector2D& point) {
     const Vector2D monitorPos = monitor->m_position;
     const double scale = monitor->m_scale;
     CRegion damage{0, 0, INT16_MAX, INT16_MAX};
@@ -74,7 +75,7 @@ void GestureRenderer::renderEndPoint(const PHLMONITOR& monitor, const Point& poi
 
 void GestureRenderer::renderTestText(const PHLMONITOR& monitor) {
     CRegion damage{0, 0, INT16_MAX, INT16_MAX};
-    
+
     SP<CTexture> textTexture = g_pHyprOpenGL->renderText("THIS IS A TEST", CHyprColor{0.2f, 0.6f, 1.0f, 0.8f}, 12);
     CBox pos = {
         (monitor->m_transformedSize.x - textTexture->m_size.x) / 2,  // center horizontally

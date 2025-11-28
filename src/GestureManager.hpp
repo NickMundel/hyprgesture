@@ -1,14 +1,10 @@
 #pragma once
 
+#include <hyprutils/math/Vector2D.hpp>
 #include <vector>
 #include <hyprland/src/plugins/PluginAPI.hpp>
 #include <hyprland/src/helpers/Monitor.hpp>
 #include <hyprland/src/devices/IPointer.hpp>
-
-struct Point {
-    double x;
-    double y;
-};
 
 class GestureManager {
 public:
@@ -23,7 +19,7 @@ public:
     // Rendering
     bool shouldRender() const;
     PHLMONITORREF getMonitor() const;
-    const std::vector<Point>& getPath() const;
+    const std::vector<Vector2D>& getPath() const;
 
 private:
     struct State {
@@ -39,7 +35,7 @@ private:
     };
 
     State m_state;
-    std::vector<Point> m_gesturePath;
+    std::vector<Vector2D> m_gesturePath;
     PHLMONITORREF m_gestureMonitor;
 
     void updateSuperKeyState();

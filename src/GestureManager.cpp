@@ -4,6 +4,7 @@
 #include <hyprland/src/render/Renderer.hpp>
 #include <hyprland/src/devices/IKeyboard.hpp>
 #include <cmath>
+#include <hyprutils/math/Vector2D.hpp>
 
 extern HANDLE PHANDLE;
 
@@ -30,13 +31,13 @@ void GestureManager::onMouseButton(SCallbackInfo& info, const IPointer::SButtonE
     if (event.state == WL_POINTER_BUTTON_STATE_PRESSED) {
         // Update Super key state on press
         updateSuperKeyState();
-        
+
         m_state.rightButtonPressed = true;
         m_state.isDragging = false;
         m_state.pressEventSent = false;
         m_state.dragStartX = m_state.currentX;
         m_state.dragStartY = m_state.currentY;
-        
+
         // Only block the initial press if Super is held (potential gesture)
         if (m_state.superPressed) {
             info.cancelled = true;
@@ -70,7 +71,7 @@ void GestureManager::onMouseMove(SCallbackInfo& info, const Vector2D& pos) {
 
     if (!m_state.isDragging && shouldStartGesture()) {
         startGesture();
-        
+
         // If we already sent a press event, send a release to cancel it
         if (m_state.pressEventSent) {
             forwardReleaseEvent();
@@ -88,11 +89,11 @@ void GestureManager::onMouseMove(SCallbackInfo& info, const Vector2D& pos) {
 bool GestureManager::shouldStartGesture() const {
     if (!m_state.superPressed)
         return false;
-        
+
     double dx = m_state.currentX - m_state.dragStartX;
     double dy = m_state.currentY - m_state.dragStartY;
     double distance = sqrt(dx * dx + dy * dy);
-    
+
     return distance > State::DRAG_THRESHOLD;
 }
 
@@ -101,7 +102,7 @@ void GestureManager::startGesture() {
     m_gesturePath.clear();
     m_gesturePath.push_back({m_state.dragStartX, m_state.dragStartY});
     m_gestureMonitor = g_pCompositor->getMonitorFromVector(Vector2D{m_state.dragStartX, m_state.dragStartY});
-    
+
     HyprlandAPI::addNotification(PHANDLE, "[hyprgesture] DRAG STARTED!",
                                  CHyprColor{1.0f, 0.0f, 1.0f, 1.0f}, 2000);
 }
@@ -132,6 +133,6 @@ PHLMONITORREF GestureManager::getMonitor() const {
     return m_gestureMonitor;
 }
 
-const std::vector<Point>& GestureManager::getPath() const {
+const std::vector<Vector2D>& GestureManager::getPath() const {
     return m_gesturePath;
 }

@@ -28,6 +28,13 @@ add_library(hyprgesture SHARED
     src/GestureOverlay.cpp
     src/GestureManager.cpp
     src/GestureRenderer.cpp
+    src/pattern/PatternConstructor.cpp
+    src/pattern/SimilarityMatcher.cpp
+)
+
+# Add include directories
+target_include_directories(hyprgesture PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
 )
 
 # Link libraries

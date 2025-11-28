@@ -9,11 +9,11 @@ public:
     GestureRenderer() = default;
     ~GestureRenderer() = default;
 
-    void render(const PHLMONITOR& monitor, const std::vector<Point>& path);
+    void render(const PHLMONITOR& monitor, const std::vector<Vector2D>& path);
 
 private:
-    void renderPath(const PHLMONITOR& monitor, const std::vector<Point>& path);
-    void renderStartPoint(const PHLMONITOR& monitor, const Point& point);
-    void renderEndPoint(const PHLMONITOR& monitor, const Point& point);
+    void renderPath(const PHLMONITOR& monitor, const std::vector<Vector2D>& path);
+    void renderStartPoint(const PHLMONITOR& monitor, const Vector2D& point);
+    void renderEndPoint(const PHLMONITOR& monitor, const Vector2D& point);
     void renderTestText(const PHLMONITOR& monitor);
 };
