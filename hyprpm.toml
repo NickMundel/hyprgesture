@@ -1,0 +1,7 @@
+[hyprgesture]
+name = "hyprgesture"
+description = "Right-click drag gesture detection with visual overlay"
+authors = ["nick"]
+version = "1.0.0"
+build = "cmake -B build && cmake --build build"
+output = "build/hyprgesture.so"
